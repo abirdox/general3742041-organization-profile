@@ -35,7 +35,6 @@ export default function DefaultTemplateView() {
                     <div id="project">
                         <DefaultProjectFeature />
                     </div>
-                    
                     <div id="content">
                         <DefaultContentFeature />
                     </div>

@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "./globals.scss";
 import 'rsuite/dist/rsuite-no-reset.min.css';
 import { CustomProvider } from 'rsuite';
+import { StoreProvider } from "./storeProvider";
+import { DefaultWrapper } from "./defaultWrapper";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -30,7 +32,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <CustomProvider>{children}</CustomProvider>
+        <StoreProvider>
+          <DefaultWrapper>
+            {children}
+          </DefaultWrapper>
+        </StoreProvider>
       </body>
     </html>
   );

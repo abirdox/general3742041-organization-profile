@@ -9,6 +9,7 @@ $dark-muted-purple-gray: (
     secondary-color: #5C5470,
     background-color:#2A2438,
     foreground-color:#DBD8E3,
+    text-color: #FFFFFF,
 );
 
 $dark-deep-purple: (
@@ -16,6 +17,7 @@ $dark-deep-purple: (
     secondary-color: #700B97,
     background-color:#000000,
     foreground-color:#8E05C2,
+    text-color: #FFFFFF
 );
 
 $dark-cool-teal: (
@@ -23,6 +25,7 @@ $dark-cool-teal: (
     secondary-color: #00ADB5,
     background-color:#222831,
     foreground-color:#00FFF5,
+    text-color: #FFFFFF
 );
 
 $dark-bold-vibrant-magenta: (
@@ -30,6 +33,7 @@ $dark-bold-vibrant-magenta: (
     secondary-color: #E41F7B,
     background-color:#000000,
     foreground-color:#FF8BA0,
+    text-color: #FFFFFF
 );
 
 $dark-bright-orange: (
@@ -37,4 +41,435 @@ $dark-bright-orange: (
     secondary-color: #FD7014,
     background-color:#222831,
     foreground-color:#EEEEEE,
+    text-color: #FFFFFF
 );
+
+
+$themes: (
+    // LIGHT
+    // LIGHT
+    light-default: (
+        primary:"",
+        primary-variant:"",
+        secondary:#ea0808,
+        secondary-variant:#0b9673,
+        background:#FFFFFF,
+        background-variant:#dddddd,
+        surface:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#090d18,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    light-navy-blue: (
+        primary:"",
+        primary-variant:"",
+        secondary:#111827,
+        secondary-variant:#5C5470,
+        background:#FFFFFF,
+        background-variant:#dddddd,
+        surface:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#090d18,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    light-muted-purple-gray: (
+        primary:"",
+        primary-variant:"",
+        secondary:#352F44,
+        secondary-variant:#2A2438,
+        background:#FFFFFF,
+        background-variant:#dddddd,
+        surface:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#1b316e,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    light-deep-purple: (
+        primary:"",
+        primary-variant:"",
+        secondary:#700B97,
+        secondary-variant:#3E065F,
+        background:#FFFFFF,
+        background-variant:#dddddd,
+        surface:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#8E05C2,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+
+        primary-color: #3E065F,
+        secondary-color: #700B97,
+        background-color:#000000,
+        foreground-color:#8E05C2,
+        text-color: #FFFFFF,
+        primary-highlight-color: #EAB308,
+        secondary-highlight-color: #1bea08
+    ),
+
+    light-cool-teal: (
+        primary:"",
+        primary-variant:"",
+        secondary:#00ADB5,
+        secondary-variant:#00ff4c,
+        background:#FFFFFF,
+        background-variant:#dddddd,
+        surface:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#384444,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    light-bold-vibrant-magenta: (
+        primary:"",
+        primary-variant:"",
+        secondary:#E41F7B,
+        secondary-variant:#86003C,
+        background:#FFFFFF,
+        background-variant:#dddddd,
+        surface:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#99001c,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    light-bright-orange: (
+        primary:"",
+        primary-variant:"",
+        secondary:#992400,
+        secondary-variant:#fdab14,
+        background:#FFFFFF,
+        background-variant:#dddddd,
+        surface:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#FD7014,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+
+    // DARK
+    // DARK
+    dark-default: (
+        primary:"",
+        primary-variant:"",
+        secondary:#ea0808,
+        secondary-variant:#0b9673,
+        background:#090d18,
+        background-variant:#111827,
+        surface:"",
+        surface-variant:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#DDDDDD,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    dark-navy-blue: (
+        primary:"",
+        primary-variant:"",
+        secondary:#ea0808,
+        secondary-variant:#0b9673,
+        background:#090d18,
+        background-variant:#111827,
+        surface:"",
+        surface-variant:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#DDDDDD,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    dark-muted-purple-gray: (
+        primary:"",
+        primary-variant:"",
+        secondary:#84b317,
+        secondary-variant:#f8d560,
+        background:#2A2438,
+        background-variant:#352F44,
+        surface:"",
+        surface-variant:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#DBD8E3,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    dark-deep-purple: (
+        primary:"",
+        primary-variant:"",
+        secondary:#94d400,
+        secondary-variant:#f8d560,
+        background:#3E065F,
+        background-variant:#700B97,
+        surface:"",
+        surface-variant:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#000000,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    dark-cool-teal: (
+        primary:"",
+        primary-variant:"",
+        secondary:#d40000,
+        secondary-variant:#226bf1,
+        background:#00FFF5,
+        background-variant:#00ADB5,
+        surface:"",
+        surface-variant:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#222831,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+
+    dark-bold-vibrant-magenta: (
+        primary:"",
+        primary-variant:"",
+        secondary:#25f0ff,
+        secondary-variant:#00ff15,
+        background:#E41F7B,
+        background-variant:#86003C,
+        surface:"",
+        surface-variant:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#eeeeee,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:"",
+    ),
+
+    dark-bright-orange: (
+        primary:"",
+        primary-variant:"",
+        secondary:#FD7014,
+        secondary-variant:#1bea08,
+        background:#222831,
+        background-variant:#393E46,
+        surface:"",
+        surface-variant:"",
+
+        on-primary:"",
+        on-secondary:"",
+        on-background:#EEEEEE,
+        on-surface:"",
+
+        success:"",
+        error:"",
+        warning:""
+    ),
+);
+
+
+
+// @each $name, $theme in $themes {
+//     .#{$name} {
+      
+
+//         $theme: $dark-muted-purple-gray;
+
+//         p,
+//         span,
+//         label,
+//         a,
+//         td {
+//             color: map-get($theme, text-color);
+//         }
+
+//         .default-template-view {
+//             .default-template-view-header {
+//                 .default-view-navbar {
+//                     background-color: map-get($theme, background-color);
+//                     // background-color: transparent;
+//                     box-shadow: 0px 8px 16px 0px map-get($theme, primary-color);
+
+//                     .rs-navbar-item:hover {
+//                         background-color: white;
+//                         color: map-get($theme, primary-color) !important;
+//                     }
+
+//                     .rs-dropdown {
+//                         a:hover {
+//                             background-color: white;
+//                             color: map-get($theme, primary-color) !important;
+//                         }
+//                     }
+
+//                     .rs-dropdown-menu {
+//                         background-color: map-get($theme, background-color);
+//                         color: white;
+
+//                         li {
+//                             color: white;
+//                         }
+
+//                         .rs-dropdown-item-active {
+//                             color: black;
+//                         }
+
+//                         :hover {
+//                             background-color: white;
+//                             color: map-get($theme, primary-color) !important;
+//                         }
+//                     }
+//                 }
+//             }
+
+//             #default-template-view-footer {
+//                 background-color: map-get($theme, background-color);
+//             }
+
+//             .default-template-view-content {
+
+//                 #title-tail {
+//                     color: map-get($theme, foreground-color);
+//                 }
+
+//                 .text-highlight-full {
+//                     color: #1bea08;
+//                     font-family: sans-serif;
+//                 }
+
+//                 .text-highlight-mid {
+//                     color: #1bea08;
+//                 }
+
+//                 #card-view {
+//                     box-shadow: -10px -10px 20px 5px #404757;
+//                 }
+
+//                 .sub-info {
+//                     color: #cacaca;
+//                 }
+
+//                 #home {
+//                     background-color: map-get($theme, primary-color);
+
+//                     #hello {
+//                         color: map-get($theme, foreground-color);
+//                     }
+
+//                     #name {
+//                         color: #ffffff;
+//                     }
+
+//                     .profile-pic {
+//                         box-shadow: 10px 8px 16px 10px map-get($theme, background-color);
+//                     }
+//                 }
+
+//                 #service {
+//                     background-color: map-get($theme, background-color);
+//                 }
+
+//                 #about {
+//                     background-color: map-get($theme, primary-color);
+
+//                     .about-pic {
+//                         box-shadow: 18px 18px 10px 10px map-get($theme, background-color);
+//                     }
+//                 }
+
+//                 #project {
+//                     background-color: map-get($theme, background-color);
+//                 }
+
+//                 #experience {
+//                     background-color: map-get($theme, primary-color);
+//                 }
+
+//                 #content {
+//                     background-color: map-get($theme, background-color);
+
+//                 }
+
+//                 #contact {
+//                     background-color: map-get($theme, primary-color);
+
+//                     .info-title {
+//                         color: map-get($theme, foreground-color);
+//                     }
+
+//                     .info {
+//                         padding: 10px 0;
+//                     }
+//                 }
+//             }
+//         }
+    
+//     }
+//   }

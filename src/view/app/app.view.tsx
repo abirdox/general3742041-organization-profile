@@ -1,11 +1,14 @@
+'use client'
+import { useSelector } from "react-redux";
 import DefaultTemplateView from "./default-template-view/default.template.view";
+import { RootState } from "@/utils/store";
 
 
 export default function AppView() {
 
-    return (
-        <>
-            <DefaultTemplateView/>
-        </>
-    )
+    const { theme, colorScheme, template } = useSelector((state: RootState) => state.app)
+
+    if (template === 'default') return (<DefaultTemplateView />)
+    else return (<DefaultTemplateView />)
+
 }
