@@ -66,7 +66,7 @@ export default function DefaultAppFooterComponent(props: any) {
                 <Row>
                     <IconButton appearance={theme == 'dark' ? 'ghost' : 'primary'} color={theme == 'dark' ? 'red' : 'green'} onClick={() => { dispatch(changeTheme(theme == 'dark' ? 'light' : 'dark')) }} icon={<MdModeNight size={20} />} />&nbsp;
                     <Whisper placement="topEnd" trigger="click" speaker={renderMenu}>
-                        <IconButton appearance='primary' color={theme == 'dark' ? 'red' : 'green'} icon={<IoMdColorPalette size={20} />} />
+                        <IconButton appearance={theme == 'dark' ? 'ghost' : 'primary'} color={theme == 'dark' ? 'red' : 'green'} icon={<IoMdColorPalette size={20} />} />
                     </Whisper>
                 </Row>
             </FlexboxGrid>
