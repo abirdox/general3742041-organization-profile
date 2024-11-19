@@ -39,8 +39,8 @@ export default function DefaultTechnologyFeature(props: any) {
                             <div className="technology-tape"> */}
                         <Marquee gradient={false} speed={150}>
                             {
-                                technologiesData?.map(tech => (
-                                    <img className="technology-image" src={storage_base_path + tech?.image_url} />
+                                technologiesData?.map((tech, index) => (
+                                    <img className="technology-image" key={index} src={storage_base_path + tech?.image_url} />
                                 ))
                             }
                         </Marquee>

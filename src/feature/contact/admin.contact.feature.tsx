@@ -1,15 +1,16 @@
 'use client'
 
-// import React, { useEffect, useState } from "react";
-// import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster } from 'rsuite';
-// import EditIcon from '@rsuite/icons/Edit';
-// import VisibleIcon from '@rsuite/icons/Visible';
-// import { createContactByUser, fetchContactByUser, fetchUserDetails, removeFiles, updateContactByUser } from "@/utils/supabase-apis";
-// import { useSelector } from "react-redux";
-// import { RootState } from "@/utils/store";
-// import { toast } from "react-toastify";
-// import AvatarIcon from '@rsuite/icons/legacy/Avatar';
-// import { storage_base_path } from "@/utils/config";
+import React, { useEffect, useState } from "react";
+import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster } from 'rsuite';
+
+import { createContactByUser, fetchContactByUser, fetchContacts, fetchUserDetails, removeFiles, updateContactByUser } from "@/utils/supabase-apis";
+import { useSelector } from "react-redux";
+import { RootState } from "@/utils/store";
+import { toast } from "react-toastify";
+import AvatarIcon from '@rsuite/icons/legacy/Avatar';
+import EditIcon from '@rsuite/icons/Edit';
+import VisibleIcon from '@rsuite/icons/Visible';
+import { storage_base_path } from "@/utils/config";
 
 function previewFile(file: any, callback: (value: any) => any) {
     const reader = new FileReader();
@@ -21,98 +22,98 @@ function previewFile(file: any, callback: (value: any) => any) {
 
 export default function AdminContactFeature() {
 
-    // const session = useSelector((state: RootState) => state.auth.session)
-    // const [loading, setLoading] = useState(true)
-    // const [contactData, setContactData] = useState<any>({})
-    // const [edit, setEdit] = useState(false)
-    // const [id, setId] = useState('')
-    // const [first_name, setFirstName] = useState('')
-    // const [last_name, setLastName] = useState('')
-    // const [email, setEmail] = useState('')
-    // const [phone, setPhone] = useState('')
-    // const [first_address, setFirstAddress] = useState('')
-    // const [second_address, setSecondAddress] = useState('')
-    // const [website, setWebsite] = useState('')
-    // const [facebook, setFacebook] = useState('')
-    // const [youtube, setYoutube] = useState('')
-    // const [linkedin, setLinkedin] = useState('')
-    // const [medium, setMedium] = useState('')
-    // const [x, setX] = useState('')
-    // const [instagram, setInstagram] = useState('')
-    // const [profile_image_url, setProfileImageUrl] = useState('')
-    // const [about_me_image_url, setAboutMeImageUrl] = useState('')
+    const session = useSelector((state: RootState) => state.auth.session)
+    const [loading, setLoading] = useState(true)
+    const [contactData, setContactData] = useState<any>({})
+    const [edit, setEdit] = useState(false)
+    const [id, setId] = useState('')
+    const [first_name, setFirstName] = useState('')
+    const [last_name, setLastName] = useState('')
+    const [email, setEmail] = useState('')
+    const [phone, setPhone] = useState('')
+    const [first_address, setFirstAddress] = useState('')
+    const [second_address, setSecondAddress] = useState('')
+    const [website, setWebsite] = useState('')
+    const [facebook, setFacebook] = useState('')
+    const [youtube, setYoutube] = useState('')
+    const [linkedin, setLinkedin] = useState('')
+    const [medium, setMedium] = useState('')
+    const [x, setX] = useState('')
+    const [instagram, setInstagram] = useState('')
+    const [profile_image_url, setProfileImageUrl] = useState('')
+    const [about_me_image_url, setAboutMeImageUrl] = useState('')
 
 
-    // const toaster = useToaster();
-    // const [uploadingAboutMe, setUploadingAboutMe] = React.useState(false);
-    // const [aboutMeFileInfo, setAboutMeFileInfo] = React.useState(null);
-    // const [uploadingProfileImage, setUploadingProfileImage] = React.useState(false);
-    // const [profileImageFileInfo, setProfileImageFileInfo] = React.useState(null);
+    const toaster = useToaster();
+    const [uploadingAboutMe, setUploadingAboutMe] = React.useState(false);
+    const [aboutMeFileInfo, setAboutMeFileInfo] = React.useState(null);
+    const [uploadingProfileImage, setUploadingProfileImage] = React.useState(false);
+    const [profileImageFileInfo, setProfileImageFileInfo] = React.useState(null);
 
 
-    // useEffect(() => {
-    //     fetchContact()
-    // }, [])
+    useEffect(() => {
+        fetchContact()
+    }, [])
 
-    // const fetchContact = async () => {
-    //     fetchContactByUser(session).then((response) => {
-    //         const { data, error } = response
-    //         if (data) {
-    //             let contact = data[0]
-    //             setContactData(contact)
-    //             setId(contact?.id)
-    //             setFirstName(contact?.first_name)
-    //             setLastName(contact?.last_name)
-    //             setEmail(contact?.email)
-    //             setPhone(contact?.phone)
-    //             setFirstAddress(contact?.first_address)
-    //             setSecondAddress(contact?.second_address)
-    //             setWebsite(contact?.website)
-    //             setFacebook(contact?.facebook)
-    //             setYoutube(contact?.youtube)
-    //             setLinkedin(contact?.linkedin)
-    //             setMedium(contact?.medium)
-    //             setX(contact?.x)
-    //             setInstagram(contact?.instagram)
-    //             setProfileImageUrl(contact?.profile_image_url)
-    //             setAboutMeImageUrl(contact?.about_me_image_url)
-    //         }
-    //         if (error) toast.error(error.message)
-    //         setLoading(false)
-    //     })
-    // }
+    const fetchContact = async () => {
+        fetchContacts().then((response) => {
+            const { data, error } = response
+            if (data) {
+                let contact = data[0]
+                setContactData(contact)
+                setId(contact?.id)
+                setFirstName(contact?.first_name)
+                setLastName(contact?.last_name)
+                setEmail(contact?.email)
+                setPhone(contact?.phone)
+                setFirstAddress(contact?.first_address)
+                setSecondAddress(contact?.second_address)
+                setWebsite(contact?.website)
+                setFacebook(contact?.facebook)
+                setYoutube(contact?.youtube)
+                setLinkedin(contact?.linkedin)
+                setMedium(contact?.medium)
+                setX(contact?.x)
+                setInstagram(contact?.instagram)
+                setProfileImageUrl(contact?.profile_image_url)
+                setAboutMeImageUrl(contact?.about_me_image_url)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
+    }
 
-    // const saveContact = async () => {
-    //     if (!loading) {
-    //         if (!contactData?.id) {
-    //             const { data, error } = await createContactByUser({
-    //                 first_name, last_name, email, phone, first_address, second_address, website, facebook, linkedin, youtube, medium, x, instagram
-    //             })
-    //             if (!error) {
-    //                 toast.success("Created Successfully!")
-    //                 await fetchContact()
-    //                 setEdit(false)
-    //             }
-    //             else toast.error(error.message)
-    //         } else {
-    //             const { data, error } = await updateContactByUser({
-    //                 first_name, last_name, email, phone, first_address, second_address, website, facebook, linkedin, youtube, medium, x, instagram
-    //             }, id, session)
-    //             if (!error) {
-    //                 toast.success("Updated Successfully!")
-    //                 await fetchContact()
-    //                 setEdit(false)
-    //             }
-    //             else toast.error(error.message)
-    //         }
-    //     }
-    // }
+    const saveContact = async () => {
+        if (!loading) {
+            if (!contactData?.id) {
+                const { data, error } = await createContactByUser({
+                    first_name, last_name, email, phone, first_address, second_address, website, facebook, linkedin, youtube, medium, x, instagram
+                })
+                if (!error) {
+                    toast.success("Created Successfully!")
+                    await fetchContact()
+                    setEdit(false)
+                }
+                else toast.error(error.message)
+            } else {
+                const { data, error } = await updateContactByUser({
+                    first_name, last_name, email, phone, first_address, second_address, website, facebook, linkedin, youtube, medium, x, instagram
+                }, id, session)
+                if (!error) {
+                    toast.success("Updated Successfully!")
+                    await fetchContact()
+                    setEdit(false)
+                }
+                else toast.error(error.message)
+            }
+        }
+    }
 
-    // console.log(contactData)
+    console.log(contactData)
 
     return (
         <>
-            {/* <Grid fluid>
+            <Grid fluid>
                 <Row className="show-grid">
                     <Col xs={24} sm={12} smPush={12} md={6} mdPush={18} className="col-header">
                         {!edit && <IconButton appearance="primary" active icon={<EditIcon />} onClick={() => setEdit(true)} block>Edit</IconButton>}
@@ -123,7 +124,7 @@ export default function AdminContactFeature() {
                     <Form fluid>
                         <Col xs={24} className="col-container basic-shadow">
 
-                            <Col xs={24} sm={24} md={12} lg={12} xl={12} className="col-container">
+                            <Col xs={24} sm={24} md={24} lg={24} xl={24} className="col-container">
                                 <Form.Group controlId="firstName">
                                     <Form.ControlLabel>First Name</Form.ControlLabel>
                                     <Form.Control name="firstName" value={edit ? first_name : contactData?.first_name} onChange={v => setFirstName(v)} disabled={!edit} />
@@ -131,13 +132,13 @@ export default function AdminContactFeature() {
                                 </Form.Group>
                             </Col>
 
-                            <Col xs={24} sm={24} md={12} lg={12} xl={12} className="col-container">
+                            {/* <Col xs={24} sm={24} md={12} lg={12} xl={12} className="col-container">
                                 <Form.Group controlId="lastName">
                                     <Form.ControlLabel>Last Name</Form.ControlLabel>
                                     <Form.Control name="lastName" value={edit ? last_name : contactData?.last_name ?? ''} onChange={v => setLastName(v)} disabled={!edit} />
                                     <Form.HelpText hidden={!edit}>Required</Form.HelpText>
                                 </Form.Group>
-                            </Col>
+                            </Col> */}
 
                             <Col xs={24} sm={24} md={12} lg={12} xl={12} className="col-container">
                                 <Form.Group controlId="email">
@@ -171,12 +172,12 @@ export default function AdminContactFeature() {
                                 </Form.Group>
                             </Col>
 
-                            <Col xs={24} className="col-container">
+                            {/* <Col xs={24} className="col-container">
                                 <Form.Group controlId="website">
                                     <Form.ControlLabel>Website</Form.ControlLabel>
                                     <Form.Control name="website" disabled={!edit} value={edit ? website : contactData?.website ?? ''} onChange={v => setWebsite(v)} />
                                 </Form.Group>
-                            </Col>
+                            </Col> */}
 
                             <Col xs={24} className="col-container">
                                 <Form.Group controlId="facebook">
@@ -282,7 +283,7 @@ export default function AdminContactFeature() {
                                 </Form.Group>
                             </Col>
 
-                            <Col xs={24} sm={12} md={12} lg={12} xl={12} className="col-container">
+                            {/* <Col xs={24} sm={12} md={12} lg={12} xl={12} className="col-container">
                                 <Form.Group controlId="about-picture">
                                     <Form.ControlLabel>About Me Picture</Form.ControlLabel>
 
@@ -342,7 +343,7 @@ export default function AdminContactFeature() {
                                         </button>
                                     </Uploader>
                                 </Form.Group>
-                            </Col>
+                            </Col> */}
                         </Col>
                     </Form>
                 </Row>
@@ -356,7 +357,7 @@ export default function AdminContactFeature() {
                         </Form.Group>
                     </Col>
                 </Row>
-            </Grid> */}
+            </Grid>
         </>
     );
 }

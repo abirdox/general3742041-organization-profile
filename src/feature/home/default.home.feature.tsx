@@ -25,14 +25,14 @@ export default function DefaultContentHomeFeature(props: any) {
                     <Row className="show-grid">
                         <Col md={24} lg={18} lgPush={3} style={{ display: documentWidth >= 768 ? "flex" : "contents", alignItems: "center" }} >
                             <Col sm={24} xs={24} mdHidden lgHidden xlHidden xxlHidden className="col-container">
-                                <img className="profile-pic" src="/images/TM Content 01.png" alt="Paris" />
+                                <img className="profile-pic" src={storage_base_path + contactData?.profile_image_url} alt="Paris" />
                             </Col>
                             <Col sm={24} xs={24} md={14} className="col-container">
                                 <p id="tagline">Empowering Innovation, Delivering Excellence.</p>
                                 <div className="tags">
-                                    <p className="basic-tag">Web Application</p>
-                                    <p className="basic-tag">Mobile Application</p>
-                                    <p className="basic-tag">Artificial Intelligence</p>
+                                    {contactData?.tags?.map((tag:string, index:number)=>(
+                                        <p className="basic-tag" key={index}>{tag}</p>
+                                    ))}
                                 </div>
                                 <div><a href="/#contact" ><Button appearance="default" className="basic-button">Contact Us</Button></a></div>
                             </Col>
