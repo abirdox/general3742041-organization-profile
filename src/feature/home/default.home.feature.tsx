@@ -23,7 +23,7 @@ export default function DefaultContentHomeFeature(props: any) {
                 <ParticlesBackground />
                 <Grid fluid style={{ position: "absolute", top: "100px" }}>
                     <Row className="show-grid">
-                        <Col md={24} lg={18} lgPush={3} style={{ display: documentWidth >= 768?"flex":"contents", alignItems: "center" }} >
+                        <Col md={24} lg={18} lgPush={3} style={{ display: documentWidth >= 768 ? "flex" : "contents", alignItems: "center" }} >
                             <Col sm={24} xs={24} mdHidden lgHidden xlHidden xxlHidden className="col-container">
                                 <img className="profile-pic" src="/images/TM Content 01.png" alt="Paris" />
                             </Col>
