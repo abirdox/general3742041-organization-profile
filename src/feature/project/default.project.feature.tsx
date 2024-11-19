@@ -1,7 +1,7 @@
 'use client'
 
 import ExperienceCard from "@/component/card/experience.card.component";
-// import { fetchAllExperiences, fetchAllProjects, fetchExperiencesByUser } from "@/utils/supabase-apis";
+import { fetchAllExperiences, fetchAllProjects, fetchExperiencesByUser } from "@/utils/supabase-apis";
 
 
 import React, { useEffect, useState } from "react";
@@ -9,44 +9,51 @@ import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Mess
 import EditIcon from '@rsuite/icons/Edit';
 import VisibleIcon from '@rsuite/icons/Visible';
 import PlusIcon from '@rsuite/icons/Plus';
-// import { createProjectByUser, fetchProjectsByUser, removeFiles, updateProjectByUser } from "@/utils/supabase-apis";
+import { createProjectByUser, fetchProjectsByUser, removeFiles, updateProjectByUser } from "@/utils/supabase-apis";
 import { useSelector } from "react-redux";
-// import { RootState } from "@/utils/store";
+import { RootState } from "@/utils/store";
 import { toast } from "react-toastify";
 import AvatarIcon from '@rsuite/icons/legacy/Avatar';
 import { storage_base_path } from "@/utils/config";
 import ProjectCard from "@/component/card/project.card.component";
-
-function previewFile(file: any, callback: (value: any) => any) {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-        callback(reader.result);
-    };
-    reader.readAsDataURL(file);
-}
-
+import { motion, AnimatePresence } from "motion/react"
+import HighlightTextComponent from "@/component/text/highlight.text.component";
 
 export default function DefaultProjectFeature() {
 
     const [loading, setLoading] = useState(true)
     const [projectsData, setProjectsData] = useState<any[]>([])
 
-
     useEffect(() => {
         fetchProjects()
     }, [])
 
     const fetchProjects = async () => {
-        // fetchAllProjects().then((response) => {
-        //     const { data, error } = response
-        //     if (data) {
-        //         let projects = data
-        //         setProjectsData(projects)
-        //     }
-        //     if (error) toast.error(error.message)
-        //     setLoading(false)
-        // })
+        fetchAllProjects().then((response) => {
+            const { data, error } = response
+            if (data) {
+                let projects = data
+                setProjectsData(projects)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
     }
+
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentIndex((currentIndex + 1) % projectsData.length);
+        }, 5000);
+        return () => clearInterval(interval);
+    }, [currentIndex, projectsData.length]);
+
+    const animations = {
+        initial: { opacity: 0, x: currentIndex % 2 == 0 ? -100 : 100 },
+        animate: { opacity: 1, x: 0 },
+        exit: { opacity: 0, x: currentIndex % 2 == 0 ? 100 : -100 },
+    };
 
     return (
         <>
@@ -56,30 +63,46 @@ export default function DefaultProjectFeature() {
                         <Col md={24} lg={18} lgPush={3} >
                             <Row className="show-grid">
                                 <Col id="info-wrapper" className="col-container">
-                                    <span id="title-head">My</span> <span id="title-tail">Project</span>
-                                    <p id="details">
-                                        I have developed several impactful projects and mentioning some key projects.
-                                        <span className="text-highlight-full"> Neog</span> is a mobile app and online platform that helps Bangladeshi migrants secure overseas employment by streamlining government procedures and reducing costs.
-                                        <span className="text-highlight-full"> Singistic</span> is an online karaoke app with a user-friendly interface and a diverse range of songs in multiple languages, available on Web, Android, and iOS.
-                                        <span className="text-highlight-full"> Sound Raptor</span> allows producers and musicians to share and collaborate on music tracks without needing to download files, supporting various formats.
-                                        <span className="text-highlight-full"> Roboket</span> is a marketing automation tool that simplifies lead generation and client communication through social platforms.
-                                        <span className="text-highlight-full"> Cloud Infra</span> is a cloud server management app that makes it easy for businesses to manage hosting, offering features like free migration and SSL certificates.
-                                        <span className="text-highlight-full"> Tiger ERP</span> centralizes business processes like Purchase, Sales, Inventory, and Accounts into a single platform, enhancing operational efficiency.
-                                    </p>
+                                    <span id="title-head">Our</span> <span id="title-tail">Solution</span>
                                 </Col>
                             </Row>
-                            <Row className="show-grid">
-                                {
-                                    projectsData.length ? projectsData?.map(project => {
-                                        return (
-                                            <Col xs={24} sm={12} lg={8} xl={6} className="col-container">
-                                                <ProjectCard onClick={() => {
-                                                }} data={project} />
-                                            </Col>
-                                        )
-                                    }) :
-                                        'No Project added!'
-                                }
+                            <Row className="show-grid" >
+                                <Col xs={24} sm={24} md={24} lg={12} className="">
+                                    <div className="motion-container">
+                                        <AnimatePresence mode="wait">
+                                            <motion.div
+                                                key={currentIndex}
+                                                initial={animations.initial}
+                                                animate={animations.animate}
+                                                exit={animations.exit}
+                                                transition={{ duration: 0.5 }}
+                                            >
+                                                <div>
+                                                    <span id="title-head">{projectsData[currentIndex]?.name}</span>
+                                                    <p id="details">
+                                                        <HighlightTextComponent content={projectsData[currentIndex]?.description} />
+                                                    </p>
+                                                </div>
+                                            </motion.div>
+                                        </AnimatePresence>
+                                    </div>
+                                </Col>
+                                <Col xs={24} sm={24} md={24} lg={12} >
+                                    <div className="image-frame">
+                                        <AnimatePresence>
+                                            <motion.img
+                                                key={projectsData[currentIndex]?.image_url}
+                                                src={storage_base_path + projectsData[currentIndex]?.image_url}
+                                                alt="Slideshow Image"
+                                                initial={{ opacity: 0, scale: 0.5 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                exit={{ opacity: 0, scale: 0.5 }}
+                                                transition={{ duration: 1.5 }}
+                                                className="motion-image"
+                                            />
+                                        </AnimatePresence>
+                                    </div>
+                                </Col>
                             </Row>
                         </Col>
                     </Row>

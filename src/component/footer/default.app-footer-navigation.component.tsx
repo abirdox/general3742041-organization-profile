@@ -5,10 +5,11 @@ import { FaFacebook, FaTwitter, FaLinkedin, FaInstagramSquare, FaYoutube, FaMedi
 import { IoMdColorPalette } from "react-icons/io";
 import { MdModeNight } from "react-icons/md";
 import { useDispatch, useSelector, } from 'react-redux';
-import { changeColorScheme, changeTheme } from '@/feature/app/redux/slice';
+import { changeColorScheme, changeLanguage, changeTheme, languageArray } from '@/feature/app/redux/slice';
 import { colorSchemaArray } from '@/feature/app/redux/slice';
 import { RootState } from '@/utils/store';
 import { convertToTitleCase } from '@/utils/common';
+import { GrLanguage } from "react-icons/gr";
 
 const renderMenu = ({ onClose, left, top, className }: any, ref: any) => {
     const handleSelect = (eventKey: any) => {
@@ -28,6 +29,25 @@ const renderMenu = ({ onClose, left, top, className }: any, ref: any) => {
     );
 };
 
+
+const renderLanguageMenu = ({ onClose, left, top, className }: any, ref: any) => {
+    const handleSelect = (eventKey: any) => {
+        onClose();
+        console.log(eventKey);
+        dispatch(changeLanguage(languageArray[eventKey]))
+    };
+
+    const dispatch = useDispatch()
+
+    return (
+        <Popover ref={ref} className={className} style={{ left, top }} full>
+            <Dropdown.Menu onSelect={handleSelect}>
+                {languageArray.map((colorScheme, index) => <Dropdown.Item eventKey={index}>{convertToTitleCase(colorScheme)}</Dropdown.Item>)}
+            </Dropdown.Menu>
+        </Popover>
+    );
+};
+
 export default function DefaultAppFooterComponent(props: any) {
     const { contactData } = props
     const colorScheme = useSelector((state: RootState) => state.app.colorScheme)
@@ -40,10 +60,10 @@ export default function DefaultAppFooterComponent(props: any) {
                 <Grid fluid>
                     <Row>
                         <Col xs={24}>
-                            <Col xs={4}>
+                            <Col xs={12}>
                                 <a href={contactData?.facebook} target="_blank"><IconButton appearance='ghost' color={theme == 'dark' ? 'red' : 'green'} icon={<FaFacebook size={20} />} /></a>
                             </Col>
-                            <Col xs={4}>
+                            {/* <Col xs={4}>
                                 <a href={contactData?.x} target="_blank"><IconButton appearance='ghost' color={theme == 'dark' ? 'red' : 'green'} icon={<FaTwitter size={20} />} /></a>
                             </Col>
                             <Col xs={4}>
@@ -51,13 +71,13 @@ export default function DefaultAppFooterComponent(props: any) {
                             </Col>
                             <Col xs={4}>
                                 <a href={contactData?.instagram} target="_blank"><IconButton appearance='ghost' color={theme == 'dark' ? 'red' : 'green'} icon={<FaInstagramSquare size={20} />} /></a>
-                            </Col>
-                            <Col xs={4}>
+                            </Col> */}
+                            <Col xs={12}>
                                 <a href={contactData?.youtube} target="_blank"><IconButton appearance='ghost' color={theme == 'dark' ? 'red' : 'green'} icon={<FaYoutube size={20} />} /></a>
                             </Col>
-                            <Col xs={4}>
+                            {/* <Col xs={4}>
                                 <a href={contactData?.medium} target="_blank"><IconButton appearance='ghost' color={theme == 'dark' ? 'red' : 'green'} icon={<FaMedium size={20} />} /></a>
-                            </Col>
+                            </Col> */}
                         </Col>
                     </Row>
                 </Grid>
@@ -65,9 +85,12 @@ export default function DefaultAppFooterComponent(props: any) {
             <FlexboxGrid justify='end'>
                 <Row>
                     <IconButton appearance={theme == 'dark' ? 'ghost' : 'primary'} color={theme == 'dark' ? 'red' : 'green'} onClick={() => { dispatch(changeTheme(theme == 'dark' ? 'light' : 'dark')) }} icon={<MdModeNight size={20} />} />&nbsp;
-                    <Whisper placement="topEnd" trigger="click" speaker={renderMenu}>
+                    {/* <Whisper placement="topEnd" trigger="click" speaker={renderMenu}>
                         <IconButton appearance={theme == 'dark' ? 'ghost' : 'primary'} color={theme == 'dark' ? 'red' : 'green'} icon={<IoMdColorPalette size={20} />} />
-                    </Whisper>
+                    </Whisper>&nbsp;
+                    <Whisper placement="topEnd" trigger="click" speaker={renderLanguageMenu}>
+                        <IconButton appearance={theme == 'dark' ? 'ghost' : 'primary'} color={theme == 'dark' ? 'red' : 'green'} icon={<GrLanguage size={20} />} />
+                    </Whisper> */}
                 </Row>
             </FlexboxGrid>
         </>

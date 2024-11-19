@@ -7,6 +7,7 @@ import appReducer from '@/feature/app/redux/slice'
 const persistConfig = {
     key: 'root',
     storage,
+    blacklist: ['register']
 }
 
 const rootReducer = combineReducers({
@@ -19,6 +20,18 @@ const persistedReducer = persistReducer(persistConfig, rootReducer)
 
 export const store = configureStore({
     reducer: persistedReducer,
+    //...
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware({
+            serializableCheck: {
+                // Ignore these action types
+                ignoredActions: ['your/action/type'],
+                // Ignore these field paths in all actions
+                ignoredActionPaths: ['meta.arg', 'payload.timestamp'],
+                // Ignore these paths in the state
+                ignoredPaths: ['items.dates'],
+            },
+        }),
 })
 
 export const persistor = persistStore(store)

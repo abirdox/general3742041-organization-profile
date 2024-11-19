@@ -1,16 +1,49 @@
 @import '../../../app/variables.scss';
 
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 100% 400%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+@mixin background-animation {
+    background-size: 400% 400%;
+    animation: gradient 2s ease infinite;
+    -webkit-animation: gradient 8s ease-in-out infinite;
+
+}
+
+@mixin content-padding {
+    padding-top: 60px;
+    padding-bottom: 40px;
+}
+
 // Template
 .default-template-view {
 
     .default-template-view-header {
-        z-index: 1;
+        z-index: 2;
 
         .default-view-navbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
+
+            .brand {
+                font-size: xx-large;
+                font-weight: 700;
+                margin-top: -13px;
+            }
 
             ul {
                 width: 100%;
@@ -20,6 +53,7 @@
 
     #default-template-view-footer {
         padding: 30px;
+        @include background-animation;
     }
 
     .default-template-view-content {
@@ -63,15 +97,10 @@
         }
 
         #home {
-            padding-top: 100px;
-            padding-bottom: 40px;
-
-            #hello {
-                font-size: 27px;
-            }
-
-            #name {
+            #tagline {
+                font-weight: 900;
                 font-size: 45px;
+                // padding-top: 50px;
             }
 
             .profile-pic {
@@ -79,11 +108,47 @@
                 margin-right: auto;
                 border-radius: 10px;
             }
+
+            .tags {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .basic-tag {
+                padding: 5px 30px;
+                margin: 10px 10px 0 0;
+                border-radius: 5px;
+            }
+
+            .basic-button {
+                margin-top: 30px;
+            }
+
+        }
+
+        #technology {
+            @include content-padding;
+
+            .technology-image {
+                height: 180px;
+                width: 100%;
+                // margin-left: 20px;
+                padding: 50px;
+                border-radius: 10px;
+            }
+
+            .last-row-col-container {
+                padding: 0 20px;
+            }
+
+            #sub-details {
+                text-align: justify;
+                padding: 50px 0;
+            }
         }
 
         #service {
-            padding-top: 60px;
-            padding-bottom: 40px;
+            @include content-padding;
         }
 
         #about {
@@ -101,23 +166,48 @@
         }
 
         #project {
-            padding-top: 60px;
-            padding-bottom: 40px;
+            @include content-padding;
 
-            #info-wrapper,
-            #details {
+            #info-wrapper {
                 text-align: center;
+                width: 100%;
             }
 
-            #frame-image {
-                padding: 10px 0;
-                border-radius: 25px;
+            #details {
+                text-align: justify;
+                width: 100%;
+            }
+
+            .motion-container {
+                position: relative;
+                max-height: 100vh;
+                overflow: scroll;
+
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+
+            .image-frame {
+                position: relative;
+                margin: 0 60px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+
+            .motion-image {
+                position: absolute;
+                height: 300px;
             }
         }
 
         #experience {
-            padding-top: 60px;
-            padding-bottom: 40px;
+            @include content-padding;
 
             #card-panel {
                 padding: 30px 0;
@@ -134,8 +224,7 @@
         }
 
         #contact {
-            padding-top: 60px;
-            padding-bottom: 40px;
+            @include content-padding;
 
             #info-wrapper,
             #details {
@@ -161,6 +250,7 @@
     }
 }
 
+
 @each $name, $theme in $themes {
     .#{$name} {
 
@@ -179,20 +269,24 @@
                     // background-color: transparent;
                     box-shadow: 0px 8px 16px 0px map-get($theme, background-variant);
 
+                    .brand {
+                        color: map-get($theme, on-background);
+                    }
+
                     .rs-navbar-item:hover {
                         background-color: white;
-                        color: map-get($theme, primary-color) !important;
+                        color: map-get($theme, primary) !important;
                     }
 
                     .rs-dropdown {
                         a:hover {
                             background-color: white;
-                            color: map-get($theme, primary-color) !important;
+                            color: map-get($theme, primary) !important;
                         }
                     }
 
                     .rs-dropdown-menu {
-                        background-color: map-get($theme, background-color);
+                        background-color: map-get($theme, background);
                         color: white;
 
                         li {
@@ -205,7 +299,7 @@
 
                         :hover {
                             background-color: white;
-                            color: map-get($theme, primary-color) !important;
+                            color: map-get($theme, primary) !important;
                         }
                     }
                 }
@@ -227,7 +321,7 @@
                 }
 
                 .text-highlight-mid {
-                    color: map-get($theme, secondary-variant);
+                    color: map-get($theme, primary);
                 }
 
                 #card-view {
@@ -239,18 +333,53 @@
                 }
 
                 #home {
-                    background-color: map-get($theme, background);
+                    background: linear-gradient(270deg, map-get($theme, background), map-get($theme, background-variant));
+                    @include background-animation;
 
-                    #hello {
-                        color: map-get($theme, secondary);
-                    }
-
-                    #name {
-                        color: map-get($theme, secondary-variant);
+                    #tagline {
+                        color: map-get($theme, primary);
                     }
 
                     .profile-pic {
-                        box-shadow: 10px 8px 16px 10px map-get($theme, background-variant);
+                        box-shadow: 0px 0px 60px -40px map-get($theme, primary);
+                    }
+
+                    .basic-button {
+                        background-color: map-get($theme, primary);
+                        color: map-get($theme, on-primary);
+
+                        &:hover {
+
+                            background-color: map-get($theme, secondary);
+                            color: map-get($theme, on-secondary);
+                        }
+                    }
+
+                    .tags {
+                        display: flex;
+                        flex-wrap: wrap;
+                        z-index: 100;
+                    }
+
+                    .basic-tag {
+                        color: map-get($theme, secondary);
+                        box-shadow: 5px 5px 10px 5px map-get($theme, background-variant);
+
+                        &:hover {
+                            color: map-get($theme, primary);
+                        }
+                    }
+
+                }
+
+                #technology {
+                    background: linear-gradient(270deg, map-get($theme, background-variant), map-get($theme, background));
+                    @include background-animation;
+
+                    .technology-image {}
+
+                    .about-pic {
+                        box-shadow: 18px 18px 10px 10px map-get($theme, background);
                     }
                 }
 
@@ -267,19 +396,36 @@
                 }
 
                 #project {
-                    background-color: map-get($theme, background-variant);
+                    background: linear-gradient(270deg, map-get($theme, background), map-get($theme, background-variant));
+                    @include background-animation;
+
+                    .motion-container {}
+
+                    .image-frame {}
+
+                    .motion-image {}
                 }
 
                 #content {
                     background-color: map-get($theme, background);
-
                 }
 
                 #contact {
-                    background-color: map-get($theme, background-variant);
+                    background: linear-gradient(270deg, map-get($theme, background-variant), map-get($theme, background));
+                    @include background-animation;
 
                     .info-title {
                         color: map-get($theme, on-background);
+                    }
+
+                    .contact-button {
+                        background-color: map-get($theme, primary);
+                        color: map-get($theme, on-primary);
+
+                        // &:hover {
+                        //     background-color: map-get($theme, secondary);
+                        //     color: map-get($theme, on-secondary);
+                        // }
                     }
                 }
             }

@@ -3,7 +3,7 @@ import { ToastContainer } from 'react-toastify';
 import { PrimeReactProvider, PrimeReactContext } from 'primereact/api';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { changeTheme } from '@/feature/app/redux/slice';
+import { changeDocumentHeight, changeDocumentWidth, changeTheme } from '@/feature/app/redux/slice';
 import { RootState } from '@/utils/store';
 import { CustomProvider } from 'rsuite';
 
@@ -20,8 +20,24 @@ export function DefaultWrapper({ children }: { children: React.ReactNode }) {
         }
     });
 
-    console.log("colorScheme: ", colorScheme, theme)
+    useEffect(() => {
+        dispatch(changeDocumentWidth(document.body.clientWidth))
+    }, [document.body.clientWidth])
 
+    useEffect(() => {
+        dispatch(changeDocumentHeight(document.body.clientHeight))
+    }, [document.body.clientHeight])
+
+
+
+    window.addEventListener("resize", function(event) {
+        dispatch(changeDocumentWidth(document.body.clientWidth))
+        dispatch(changeDocumentHeight(document.body.clientHeight))
+
+        console.log(document.body.clientWidth + ' wide by ' + document.body.clientHeight+' high');
+    })
+
+    console.log("colorScheme: ", colorScheme, theme)
 
     return (
         <>

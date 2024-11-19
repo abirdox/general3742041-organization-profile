@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import 'rsuite/dist/rsuite-no-reset.min.css';
+@import 'react-toastify/dist/ReactToastify.css';
 
 :root {
   --background: #ffffff;

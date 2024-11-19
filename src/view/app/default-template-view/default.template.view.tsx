@@ -6,15 +6,35 @@ import DefaultAppHeaderNavigationComponent from '@/component/header/default.app-
 import DefaultContentHomeFeature from '@/feature/home/default.home.feature';
 import DefaultServiceFeature from '@/feature/service/default.service.feature';
 import DefaultAboutFeature from '@/feature/about/default.about.feature';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import DefaultProjectFeature from '@/feature/project/default.project.feature';
 import DefaultContentFeature from '@/feature/content/default.content.feature';
 import DefaultContactFeature from '@/feature/contact/default.contact.feature';
 import DefaultAppFooterComponent from '@/component/footer/default.app-footer-navigation.component';
+import { fetchContactByUser, fetchContacts } from "@/utils/supabase-apis";
+import { toast } from 'react-toastify';
+import DefaultTechnologyFeature from '@/feature/technology/default.technology.feature';
 
 export default function DefaultTemplateView() {
 
+    const [loading, setLoading] = useState(true)
     const [contactData, setContactData] = useState<any>({})
+
+    useEffect(() => {
+        fetchContact()
+    }, [])
+
+    const fetchContact = async () => {
+        fetchContacts().then((response) => {
+            const { data, error } = response
+            if (data) {
+                let contact = data[0]
+                setContactData(contact)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
+    }
 
     return (
         <>
@@ -26,18 +46,21 @@ export default function DefaultTemplateView() {
                     <div id="home">
                         <DefaultContentHomeFeature contactData={contactData} />
                     </div>
-                    <div id="about">
+                    <div id="technology">
+                        <DefaultTechnologyFeature contactData={contactData} />
+                    </div>
+                    {/* <div id="about">
                         <DefaultAboutFeature contactData={contactData} />
-                    </div>
-                    <div id="service">
+                    </div> */}
+                    {/* <div id="service">
                         <DefaultServiceFeature />
-                    </div>
+                    </div> */}
                     <div id="project">
                         <DefaultProjectFeature />
                     </div>
-                    <div id="content">
+                    {/* <div id="content">
                         <DefaultContentFeature />
-                    </div>
+                    </div> */}
                     <div id="contact">
                         <DefaultContactFeature contactData={contactData} />
                     </div>
