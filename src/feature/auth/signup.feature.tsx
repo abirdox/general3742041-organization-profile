@@ -47,6 +47,7 @@ export default function SignUpFeature(props: SignUpFeatureProps) {
     }
 
     const signUp = () => {
+        console.log(password, password.length == 6)
         const emailValidated = validateEmail(email)
         const matchedPass = password == confirmPassword
         const passLength = password.length == 6
@@ -59,7 +60,7 @@ export default function SignUpFeature(props: SignUpFeatureProps) {
                 const { data, error } = response
                 console.log("response: ", response)
                 if (error) toast.error(error?.message)
-                else if (data.session) {
+                else if (data.user) {
                     toast.success("Account has been created! Please wait for Admin approval.")
                     router.push('/')
                 }
@@ -88,7 +89,7 @@ export default function SignUpFeature(props: SignUpFeatureProps) {
                                 {/* <Form.Control name="password" accepter={Password} value={password} onChange={e => setPassword(e.target?.value)} /> */}
 
                                 <InputGroup inside>
-                                    <Input type={visibleP ? 'text' : 'password'} />
+                                    <Input type={visibleP ? 'text' : 'password'} onChange={setPassword}/>
                                     <InputGroup.Button onClick={handleChangeP}>
                                         {visibleP ? <FaRegEye /> : <FaRegEyeSlash />}
                                     </InputGroup.Button>
@@ -100,7 +101,7 @@ export default function SignUpFeature(props: SignUpFeatureProps) {
                                 {/* <Form.Control name="confirm-password" accepter={Password} value={confirmPassword} onChange={e => setConfirmPassword(e.target?.value)} /> */}
 
                                 <InputGroup inside>
-                                    <Input type={visibleCP ? 'text' : 'password'} />
+                                    <Input type={visibleCP ? 'text' : 'password'} onChange={setConfirmPassword}/>
                                     <InputGroup.Button onClick={handleChangeCP}>
                                         {visibleCP ? <FaRegEye /> : <FaRegEyeSlash />}
                                     </InputGroup.Button>

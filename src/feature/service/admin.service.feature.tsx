@@ -13,8 +13,8 @@
 // import { useSelector } from "react-redux";
 // import { RootState } from "@/utils/store";
 // import { toast } from "react-toastify";
-// import ExperienceCard from "@/components/card/experience.card.component";
-// import ServiceCard from "@/components/card/service.card.component";
+// import ExperienceCard from "@/component/card/experience.card.component";
+// import ServiceCard from "@/component/card/service.card.component";
 
 export default function AdminServiceFeature() {
 

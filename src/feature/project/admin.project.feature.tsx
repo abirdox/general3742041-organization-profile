@@ -1,17 +1,17 @@
 'use client'
 
-// import React, { useEffect, useState } from "react";
-// import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Panel, Placeholder, PanelProps, DatePicker, Text, InputNumber, Input } from 'rsuite';
-// import EditIcon from '@rsuite/icons/Edit';
-// import VisibleIcon from '@rsuite/icons/Visible';
-// import PlusIcon from '@rsuite/icons/Plus';
-// import { createProjectByUser, fetchProjectsByUser, removeFiles, updateProjectByUser } from "@/utils/supabase-apis";
-// import { useSelector } from "react-redux";
-// import { RootState } from "@/utils/store";
-// import { toast } from "react-toastify";
-// import AvatarIcon from '@rsuite/icons/legacy/Avatar';
-// import { storage_base_path } from "@/utils/config";
-// import ProjectCard from "@/components/card/project.card.component";
+import React, { useEffect, useState } from "react";
+import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Panel, Placeholder, PanelProps, DatePicker, Text, InputNumber, Input } from 'rsuite';
+import EditIcon from '@rsuite/icons/Edit';
+import VisibleIcon from '@rsuite/icons/Visible';
+import PlusIcon from '@rsuite/icons/Plus';
+import { createProjectByUser, fetchAllProjects, fetchProjectsByUser, removeFiles, updateProjectByUser } from "@/utils/supabase-apis";
+import { useSelector } from "react-redux";
+import { RootState } from "@/utils/store";
+import { toast } from "react-toastify";
+import AvatarIcon from '@rsuite/icons/legacy/Avatar';
+import { storage_base_path } from "@/utils/config";
+import ProjectCard from "@/component/card/project.card.component";
 
 function previewFile(file: any, callback: (value: any) => any) {
     const reader = new FileReader();
@@ -23,114 +23,114 @@ function previewFile(file: any, callback: (value: any) => any) {
 
 export default function AdminProjectFeature() {
 
-    // const session = useSelector((state: RootState) => state.auth.session)
-    // const [loading, setLoading] = useState(true)
-    // const [edit, setEdit] = useState(false)
-    // const [create, setCreate] = useState(false)
-    // const [view, setView] = useState(false)
-    // const [projectsData, setProjectsData] = useState<any[]>([])
-    // const [projectData, setProjectData] = useState<any>()
+    const session = useSelector((state: RootState) => state.auth.session)
+    const [loading, setLoading] = useState(true)
+    const [edit, setEdit] = useState(false)
+    const [create, setCreate] = useState(false)
+    const [view, setView] = useState(false)
+    const [projectsData, setProjectsData] = useState<any[]>([])
+    const [projectData, setProjectData] = useState<any>()
 
-    // const [id, setId] = useState('')
-    // const [name, setName] = useState<any>('')
-    // const [type, setType] = useState<any>('')
-    // const [contribution, setContribution] = useState<any>('')
-    // const [description, setDescription] = useState<any>('')
-    // const [start_date, setStartDate] = useState<any>()
-    // const [end_date, setEndDate] = useState<any>()
-    // const [avatar_url, setAvatarUrl] = useState<any>('')
-    // const [url_one, setUrlOne] = useState<any>('')
-    // const [url_two, setUrlTwo] = useState<any>('')
+    const [id, setId] = useState('')
+    const [name, setName] = useState<any>('')
+    const [type, setType] = useState<any>('')
+    const [contribution, setContribution] = useState<any>('')
+    const [description, setDescription] = useState<any>('')
+    const [start_date, setStartDate] = useState<any>()
+    const [end_date, setEndDate] = useState<any>()
+    const [avatar_url, setAvatarUrl] = useState<any>('')
+    const [url_one, setUrlOne] = useState<any>('')
+    const [url_two, setUrlTwo] = useState<any>('')
+
+    const toaster = useToaster();
+    const [uploadingAvatarImage, setUploadingAvatarImage] = React.useState(false);
+    const [avatarImageFileInfo, setAvatarImageFileInfo] = React.useState(null);
 
 
-    // const toaster = useToaster();
-    // const [uploadingAvatarImage, setUploadingAvatarImage] = React.useState(false);
-    // const [avatarImageFileInfo, setAvatarImageFileInfo] = React.useState(null);
+    useEffect(() => {
+        fetchProjects()
+    }, [])
 
+    const fetchProjects = async () => {
+        // fetchProjectsByUser(session).then((response) => {
+        fetchAllProjects().then((response) => {
+            const { data, error } = response
+            if (data) {
+                let projects = data
+                setProjectsData(projects)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
+    }
 
-    // useEffect(() => {
-    //     fetchProjects()
-    // }, [])
+    const saveProject = async () => {
+        console.log(name,  id)
+            if (!loading) {
+                if (!projectData?.id) {
+                    const { data, error } = await createProjectByUser({
+                        name, start_date, end_date, type, contribution, description, url_one, url_two //skills, strong_focus, platform_avatar_url
+                    })
+                    if (!error) {
+                        toast.success("Created Successfully!")
+                        await fetchProjects()
+                        setCreate(false); setEdit(false); setView(false)
 
-    // const fetchProjects = async () => {
-    //     fetchProjectsByUser(session).then((response) => {
-    //         const { data, error } = response
-    //         if (data) {
-    //             let projects = data
-    //             setProjectsData(projects)
-    //         }
-    //         if (error) toast.error(error.message)
-    //         setLoading(false)
-    //     })
-    // }
+                        setAvatarImageFileInfo(null);
+                        setUploadingAvatarImage(false);
+                    }
+                    else toast.error(error.message)
+                } else {
+                    const { data, error } = await updateProjectByUser({
+                        name, start_date, end_date, type, contribution, description, url_one, url_two  //skills, strong_focus, platform_avatar_url
+                    }, projectData?.id, session)
+                    if (!error) {
+                        toast.success("Updated Successfully!")
+                        await fetchProjects()
+                        setCreate(false); setEdit(false); setView(false)
 
-    // const saveProject = async () => {
-    //     console.log(name, type, id)
-    //     if (!loading) {
-    //         if (!projectData?.id) {
-    //             const { data, error } = await createProjectByUser({
-    //                 name, start_date, end_date, type, contribution, description, url_one, url_two //skills, strong_focus, platform_avatar_url
-    //             })
-    //             if (!error) {
-    //                 toast.success("Created Successfully!")
-    //                 await fetchProjects()
-    //                 setCreate(false); setEdit(false); setView(false)
+                        setAvatarImageFileInfo(null);
+                        setUploadingAvatarImage(false);
+                    }
+                    else toast.error(error.message)
+                }
+            }
+    }
 
-    //                 setAvatarImageFileInfo(null);
-    //                 setUploadingAvatarImage(false);
-    //             }
-    //             else toast.error(error.message)
-    //         } else {
-    //             const { data, error } = await updateProjectByUser({
-    //                 name, start_date, end_date, type, contribution, description, url_one, url_two  //skills, strong_focus, platform_avatar_url
-    //             }, projectData?.id, session)
-    //             if (!error) {
-    //                 toast.success("Updated Successfully!")
-    //                 await fetchProjects()
-    //                 setCreate(false); setEdit(false); setView(false)
+    const setProject = (project: any) => {
+            setProjectData(project)
 
-    //                 setAvatarImageFileInfo(null);
-    //                 setUploadingAvatarImage(false);
-    //             }
-    //             else toast.error(error.message)
-    //         }
-    //     }
-    // }
+            setName(project?.name)
+            setType(project?.type)
+            setContribution(project?.contribution)
+            setDescription(project?.description)
+            setStartDate(project?.start_date)
+            setEndDate(project?.end_date)
+            setAvatarUrl(project?.avatar_url)
+            setUrlOne(project?.url_one)
+            setUrlTwo(project?.url_two)
+    }
 
-    // const setProject = (project: any) => {
-    //     setProjectData(project)
+    const emptyExperience = () => {
+            setProjectData(null)
 
-    //     setName(project?.name)
-    //     setType(project?.type)
-    //     setContribution(project?.contribution)
-    //     setDescription(project?.description)
-    //     setStartDate(project?.start_date)
-    //     setEndDate(project?.end_date)
-    //     setAvatarUrl(project?.avatar_url)
-    //     setUrlOne(project?.url_one)
-    //     setUrlTwo(project?.url_two)
-    // }
-
-    // const emptyExperience = () => {
-    //     setProjectData(null)
-
-    //     setName('')
-    //     setType('')
-    //     setContribution('')
-    //     setDescription('')
-    //     setStartDate(null)
-    //     setEndDate(null)
-    //     setAvatarUrl('')
-    //     setUrlOne('')
-    //     setUrlTwo('')
-    // }
+            setName('')
+            setType('')
+            setContribution('')
+            setDescription('')
+            setStartDate(null)
+            setEndDate(null)
+            setAvatarUrl('')
+            setUrlOne('')
+            setUrlTwo('')
+    }
 
     // console.log(projectData, start_date, end_date)
 
 
     return (
         <>
-            {/* <Grid fluid>
+            <Grid fluid>
                 <Row className="show-grid">
                     {
                         projectsData.length ? projectsData?.map(project => {
@@ -249,28 +249,28 @@ export default function AdminProjectFeature() {
                                         </Form.Group>
                                     </Col>
 
-                                    <Col xs={24} sm={24} md={24} lg={24} xl={24} className="col-container">
+                                    {/* <Col xs={24} sm={24} md={24} lg={24} xl={24} className="col-container">
                                         <Form.Group controlId="type">
                                             <Form.ControlLabel>Type</Form.ControlLabel>
                                             <Form.Control name="type" value={create || edit ? type : projectData?.type ?? ''} onChange={v => setType(v)} disabled={view} />
                                             <Form.HelpText hidden={view}>Required</Form.HelpText>
                                         </Form.Group>
-                                    </Col>
+                                    </Col> */}
                                 </Col>
 
                             </Row>
 
 
-                            <Col xs={24} sm={24} md={24} lg={24} xl={24} className="col-container">
+                            {/* <Col xs={24} sm={24} md={24} lg={24} xl={24} className="col-container">
                                 <Form.Group controlId="contribution">
                                     <Form.ControlLabel>Contribution</Form.ControlLabel>
                                     <Form.Control name="contribution" value={create || edit ? contribution : projectData?.contribution ?? ''} onChange={v => setContribution(v)} disabled={view} />
                                     <Form.HelpText hidden={view}>Required</Form.HelpText>
                                 </Form.Group>
-                            </Col>
+                            </Col> */}
 
 
-                            <Col xs={24} sm={24} md={12} lg={12} xl={12} className="col-container">
+                            {/* <Col xs={24} sm={24} md={12} lg={12} xl={12} className="col-container">
                                 <Form.Group controlId="start_date">
                                     <Form.ControlLabel>Start Date</Form.ControlLabel>
                                     <DatePicker block name="start_date" value={create || edit ? (start_date && new Date(start_date)) : (projectData?.start_date && new Date(projectData?.start_date)) ?? null}
@@ -294,18 +294,18 @@ export default function AdminProjectFeature() {
                                         disabled={view} />
                                     <Form.HelpText hidden={view}>Required</Form.HelpText>
                                 </Form.Group>
-                            </Col>
+                            </Col> */}
 
 
                             <Col xs={24} sm={24} md={24} lg={24} xl={24} className="col-container">
                                 <Form.Group controlId="description">
                                     <Form.ControlLabel>Description</Form.ControlLabel>
-                                    <Input name="description" as="textarea" rows={3} value={create || edit ? description : projectData?.description ?? ''} onChange={v => setDescription(v)} disabled={view} />
+                                    <Input name="description" as="textarea" rows={8} value={create || edit ? description : projectData?.description ?? ''} onChange={v => setDescription(v)} disabled={view} />
                                     <Form.HelpText hidden={view}>Required</Form.HelpText>
                                 </Form.Group>
                             </Col>
 
-                            <Col xs={24} sm={24} md={24} lg={24} xl={24} className="col-container">
+                            {/* <Col xs={24} sm={24} md={24} lg={24} xl={24} className="col-container">
                                 <Form.Group controlId="url_one">
                                     <Form.ControlLabel>First URL</Form.ControlLabel>
                                     <Form.Control name="url_one" value={create || edit ? url_one : projectData?.url_one ?? ''} onChange={v => setUrlOne(v)} disabled={view} />
@@ -319,7 +319,7 @@ export default function AdminProjectFeature() {
                                     <Form.Control name="url_two" value={create || edit ? url_two : projectData?.url_two ?? ''} onChange={v => setUrlTwo(v)} disabled={view} />
                                     <Form.HelpText hidden={view}>Required</Form.HelpText>
                                 </Form.Group>
-                            </Col>
+                            </Col> */}
                         </Col>
                     </Form>
                 </Row>
@@ -333,7 +333,7 @@ export default function AdminProjectFeature() {
                         </Form.Group>
                     </Col>
                 </Row>
-            </Grid> */}
+            </Grid>
         </>
     );
 }

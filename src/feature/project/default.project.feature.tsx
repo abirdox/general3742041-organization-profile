@@ -91,8 +91,8 @@ export default function DefaultProjectFeature() {
                                     <div className="image-frame">
                                         <AnimatePresence>
                                             <motion.img
-                                                key={projectsData[currentIndex]?.image_url}
-                                                src={storage_base_path + projectsData[currentIndex]?.image_url}
+                                                key={projectsData[currentIndex]?.avatar_url}
+                                                src={storage_base_path + projectsData[currentIndex]?.avatar_url}
                                                 alt="Slideshow Image"
                                                 initial={{ opacity: 0, scale: 0.5 }}
                                                 animate={{ opacity: 1, scale: 1 }}

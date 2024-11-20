@@ -80,7 +80,7 @@ export async function deleteServiceByUser(id: string, session?: Session) {
 
 
 
-// Service
+// Technology
 export async function fetchAllTechnologies() {
     return await supabase.from('technology').select().order('created_at', { ascending: false })
 }
@@ -93,8 +93,8 @@ export async function createTechnologyByUser(technology: any, session?: Session)
     return await supabase.from('technology').insert(technology)
 }
 
-export async function updateTechnologyByUser(technology: any, id: string, session?: Session) {
-    return await supabase.from('technology').update(technology).eq('user_id', session?.user.id).eq('id', id).select()
+export async function updateTechnology(technology: any, id: string, session?: Session) {
+    return await supabase.from('technology').update(technology).eq('id', id).select()
 }
 
 export async function deleteTechnologyByUser(id: string, session?: Session) {

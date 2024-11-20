@@ -3,7 +3,8 @@ import { SignUpView } from "@/view/auth";
 export default function SignUpPage() {
   return (
     <>
-      <SignUpView />
+      {/* <SignUpView /> */}
+      This is not for you!
     </>
   );
 }

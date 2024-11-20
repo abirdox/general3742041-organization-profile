@@ -4,7 +4,8 @@ import AdminContactFeature from '@/feature/contact/admin.contact.feature';
 // import AdminContentFeature from '@/features/content/admin.content.feature';
 import AdminDashboardFeature from '@/feature/dashboard/admin.dashboard.feature';
 // import AdminExperienceFeature from '@/features/experience/admin.experience.feature';
-// import AdminProjectFeature from '@/features/project/admin.project.feature';
+import AdminProjectFeature from '@/feature/project/admin.project.feature';
+import AdminTechnologyFeature from '@/feature/technology/admin.technology.feature';
 // import AdminServiceFeature from '@/features/service/admin.service.feature';
 import { usePathname, useParams } from 'next/navigation'
 import { ReactNode, useEffect, useState } from 'react';
@@ -24,8 +25,9 @@ export default function AdminView() {
   if (hash == '') return <AdminDashboardFeature />
   else if (hash == '#dashboard') return <AdminDashboardFeature />
   // else if (hash == '#service') return <AdminServiceFeature />
+  else if (hash == '#technology') return <AdminTechnologyFeature />
   // else if (hash == '#experience') return <AdminExperienceFeature />
-  // else if (hash == '#project') return <AdminProjectFeature />
+  else if (hash == '#project') return <AdminProjectFeature />
   // else if (hash == '#content') return <AdminContentFeature />
   else if (hash == '#contact') return <AdminContactFeature />
   // else if (hash == '#platform') return <AdminDashboardFeature />
