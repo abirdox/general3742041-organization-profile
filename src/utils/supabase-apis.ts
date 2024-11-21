@@ -1,5 +1,25 @@
 import { Session } from "@supabase/supabase-js";
 import { supabase } from "./config";
+import { store } from "./store";
+import { updateSession } from "@/feature/auth/redux/slice";
+
+export const withPreAndPostExecution = (fn: Function) => async (...args: any[]) => {
+    // console.log("pre......")
+    let result = await fn(...args);
+    // console.log("post.....", result)
+    if (result.error.code = 401) {
+        const { data: refreshedSession, error } = await supabase.auth.refreshSession();
+        if (error || !refreshedSession) {
+            // Redirect to login if refresh fails
+            window.location.href = '/login';
+            return null;
+        } else {
+            store.dispatch(updateSession(refreshedSession as any));
+            result = await fn(...args);
+        }
+    }
+    return result;
+};
 
 export async function fetchUserDetails(session?: Session) {
     return await supabase.from('user-details').select()

@@ -6,6 +6,7 @@ import HomeIcon from '@rsuite/icons/legacy/Home';
 import CogIcon from '@rsuite/icons/legacy/Cog';
 import { changeAuthorized, updateSession } from '@/feature/auth/redux/slice';
 import { useDispatch } from 'react-redux';
+import { supabase } from '@/utils/config';
 
 export default function AdminHeaderNavigationComponent() {
 
@@ -40,7 +41,7 @@ export default function AdminHeaderNavigationComponent() {
                                     </Nav.Menu> */}
 
                                     <Nav.Menu title="Tech Manzuman">
-                                        <a href="/signin"><Nav.Item eventKey="10" href="/signin" onClick={() => { dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
+                                        <a href="/signin"><Nav.Item eventKey="10" href="/signin" onClick={async () => { await supabase.auth.signOut(); dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
                                     </Nav.Menu>
                                 </Nav>
                             </Col>
@@ -70,7 +71,7 @@ export default function AdminHeaderNavigationComponent() {
                                     </Nav.Menu> */}
 
                                     <Nav.Menu title="Tech Manzuman">
-                                        <a href="/signin"><Nav.Item eventKey="10" href="/signin" onClick={() => { dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
+                                        <a href="/signin"><Nav.Item eventKey="10" href="/signin" onClick={async () => { await supabase.auth.signOut();  dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
                                     </Nav.Menu>
                                 </Nav.Menu>
                             </Nav>
@@ -99,7 +100,7 @@ export default function AdminHeaderNavigationComponent() {
                                     </Nav.Menu> */}
 
                                     <Nav.Menu title="Tech Manzuman">
-                                        <a href="/signin"><Nav.Item eventKey="10" href="/signin" onClick={() => { dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
+                                        <a href="/signin"><Nav.Item eventKey="10" href="/signin" onClick={async () => { await supabase.auth.signOut();  dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
                                     </Nav.Menu>
                                 </Nav.Menu>
                             </Nav>

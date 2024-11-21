@@ -11,4 +11,29 @@ const SUPABASE_PUBLIC_BUCKET = 'public_bucket'
 const db_password = '95abir3323@'
 export const storage_base_path = process.env.STORAGE_BASE_PATH || 'https://dtdiwxmfcapudlqpycla.supabase.co/storage/v1/object/public/'
 
+export const supabaseMain = createClient(supabase_project_url, supabase_public_api_key)
 export const supabase = createClient(supabase_project_url, supabase_public_api_key)
+
+// export const supabase = new Proxy(supabaseMain, {
+//     get(target, prop) {
+//         const originalFunction = target[prop as keyof typeof target];
+//         if (typeof originalFunction === 'function') {
+//             // Return a wrapped version of the function
+//             return async (...args: any[]) => {
+//                 //   preExecution(); // Run the pre-execution logic
+//                 console.log("Pre ex . . .\n\n")
+
+
+
+//                 const result = await (originalFunction as Function).apply(target, args)(); // Call the original function
+                
+//                 console.log(result, "post ex . . .\n\n")
+
+
+//                 return result
+//             };
+//         }
+//         // If it's not a function, just return the property as is
+//         return originalFunction;
+//     },
+// });

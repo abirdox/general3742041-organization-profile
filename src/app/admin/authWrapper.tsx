@@ -16,6 +16,7 @@ export function AuthWrapper({ children }: { children: React.ReactNode }) {
 
     return (
         <>
+            {/* {children} */}
             {authorized && children}
         </>
     )

@@ -13,4 +13,5 @@ function AppView() {
 
 }
 
-export default withAuth(AppView);
+// export default withAuth(AppView);
+export default AppView;

@@ -5,7 +5,7 @@ import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Mess
 import EditIcon from '@rsuite/icons/Edit';
 import VisibleIcon from '@rsuite/icons/Visible';
 import PlusIcon from '@rsuite/icons/Plus';
-import { createTechnologyByUser, fetchAllTechnologies, removeFiles, updateTechnology, deleteTechnology } from "@/utils/supabase-apis";
+import { createTechnologyByUser, fetchAllTechnologies, removeFiles, updateTechnology, deleteTechnology, withPreAndPostExecution } from "@/utils/supabase-apis";
 import { useSelector } from "react-redux";
 import { RootState } from "@/utils/store";
 import { toast } from "react-toastify";
@@ -31,7 +31,7 @@ export default function AdminTechnologyFeature() {
     const [edit, setEdit] = useState(false)
     const [create, setCreate] = useState(false)
     const [view, setView] = useState(false)
-    const [projectsData, setTechnologysData] = useState<any[]>([])
+    const [technologiesData, setTechnologiesData] = useState<any[]>([])
     const [technologyData, setTechnologyData] = useState<any>()
 
     const [id, setId] = useState('')
@@ -79,15 +79,17 @@ export default function AdminTechnologyFeature() {
     }, [])
 
     const fetchTechnologies = async () => {
-        fetchAllTechnologies().then((response) => {
-            const { data, error } = response
-            if (data) {
-                let projects = data
-                setTechnologysData(projects)
-            }
-            if (error) toast.error(error.message)
-            setLoading(false)
-        })
+        withPreAndPostExecution(async () => {
+            fetchAllTechnologies().then((response: any) => {
+                const { data, error } = response
+                if (data) {
+                    let projects = data
+                    setTechnologiesData(projects)
+                }
+                if (error) toast.error(error.message)
+                setLoading(false)
+            })
+        })()
     }
 
     const saveTechnology = async () => {
@@ -142,7 +144,7 @@ export default function AdminTechnologyFeature() {
                 <Row className="show-grid">
                     <div className="card-container">
                         {
-                            projectsData.length ? projectsData?.map(project => {
+                            technologiesData.length ? technologiesData?.map(project => {
                                 return (
                                     <TechnologyCard onClick={() => {
                                         setCreate(false)
