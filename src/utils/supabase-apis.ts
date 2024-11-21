@@ -97,8 +97,8 @@ export async function updateTechnology(technology: any, id: string, session?: Se
     return await supabase.from('technology').update(technology).eq('id', id).select()
 }
 
-export async function deleteTechnologyByUser(id: string, session?: Session) {
-    return await supabase.from('technology').delete().eq('user_id', session?.user.id).eq('id', id).select()
+export async function deleteTechnology(id: string) {
+    return await supabase.from('technology').delete().eq('id', id).select()
 }
 
 // Project
@@ -110,16 +110,16 @@ export async function fetchProjectsByUser(session?: Session) {
     return await supabase.from('project').select().eq('user_id', session?.user.id).order('start_date', { ascending: false })
 }
 
-export async function createProjectByUser(project: any, session?: Session) {
+export async function createProject(project: any) {
     return await supabase.from('project').insert(project)
 }
 
-export async function updateProjectByUser(project: any, id: string, session?: Session) {
-    return await supabase.from('project').update(project).eq('user_id', session?.user.id).eq('id', id).select()
+export async function updateProject(project: any, id: string) {
+    return await supabase.from('project').update(project).eq('id', id).select()
 }
 
-export async function deleteProjectByUser(id: string, session?: Session) {
-    return await supabase.from('project').delete().eq('user_id', session?.user.id).eq('id', id).select()
+export async function deleteProject(id: string) {
+    return await supabase.from('project').delete().eq('id', id).select()
 }
 
 // Content

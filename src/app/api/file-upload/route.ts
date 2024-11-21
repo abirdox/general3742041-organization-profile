@@ -6,6 +6,14 @@ export async function POST(request: Request | any) {
         const formData = await request.formData();
 
         const file = formData.get("file");
+        const access_token = formData.get("access_token");
+        const refresh_token = formData.get("access_token");
+        
+        await supabase.auth.setSession({
+            access_token,
+            refresh_token
+        });
+
         if (!file) {
             return NextResponse.json({ error: "No files received." }, { status: 400 });
         }

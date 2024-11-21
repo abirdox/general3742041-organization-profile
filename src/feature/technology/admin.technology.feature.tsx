@@ -1,18 +1,21 @@
 'use client'
 
 import React, { useEffect, useState } from "react";
-import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Panel, Placeholder, PanelProps, DatePicker, Text, InputNumber, Input } from 'rsuite';
+import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Panel, Placeholder, PanelProps, DatePicker, Text, InputNumber, Input, Modal } from 'rsuite';
 import EditIcon from '@rsuite/icons/Edit';
 import VisibleIcon from '@rsuite/icons/Visible';
 import PlusIcon from '@rsuite/icons/Plus';
-import { createTechnologyByUser, fetchAllProjects, fetchAllTechnologies, fetchProjectsByUser, removeFiles, updateTechnology } from "@/utils/supabase-apis";
+import { createTechnologyByUser, fetchAllTechnologies, removeFiles, updateTechnology, deleteTechnology } from "@/utils/supabase-apis";
 import { useSelector } from "react-redux";
 import { RootState } from "@/utils/store";
 import { toast } from "react-toastify";
 import AvatarIcon from '@rsuite/icons/legacy/Avatar';
-import { storage_base_path } from "@/utils/config";
+import { storage_base_path, supabase } from "@/utils/config";
 import ProjectCard from "@/component/card/project.card.component";
 import ContentCard from "@/component/card/content.card.component";
+import TechnologyCard from "@/component/card/technology.card.component";
+import { CiTrash } from "react-icons/ci";
+
 
 function previewFile(file: any, callback: (value: any) => any) {
     const reader = new FileReader();
@@ -23,42 +26,64 @@ function previewFile(file: any, callback: (value: any) => any) {
 }
 
 export default function AdminTechnologyFeature() {
-
     const session = useSelector((state: RootState) => state.auth.session)
     const [loading, setLoading] = useState(true)
     const [edit, setEdit] = useState(false)
     const [create, setCreate] = useState(false)
     const [view, setView] = useState(false)
-    const [projectsData, setProjectsData] = useState<any[]>([])
+    const [projectsData, setTechnologysData] = useState<any[]>([])
     const [technologyData, setTechnologyData] = useState<any>()
 
     const [id, setId] = useState('')
     const [name, setName] = useState<any>('')
-    const [type, setType] = useState<any>('')
-    const [contribution, setContribution] = useState<any>('')
-    const [description, setDescription] = useState<any>('')
-    const [start_date, setStartDate] = useState<any>()
-    const [end_date, setEndDate] = useState<any>()
     const [avatar_url, setAvatarUrl] = useState<any>('')
-    const [url_one, setUrlOne] = useState<any>('')
-    const [url_two, setUrlTwo] = useState<any>('')
 
     const toaster = useToaster();
     const [uploadingAvatarImage, setUploadingAvatarImage] = React.useState(false);
     const [avatarImageFileInfo, setAvatarImageFileInfo] = React.useState(null);
 
+    const [open, setOpen] = React.useState(false);
+    const handleOpen = () => setOpen(true);
+    const handleClose = () => setOpen(false);
+    const [deleteId, setDeleteId] = useState<string>('')
+    const [deleteAvatar, setDeleteAvatar] = useState<string>('')
+
+    const handleOnClickDelete = (id: string, url: string) => {
+        setDeleteId(id)
+        setDeleteAvatar(url)
+        handleOpen()
+    }
+
+    const handleOnClickDeleteYes = async () => {
+        const tokens = deleteAvatar.split('/')
+        await removeFiles([tokens[tokens.length - 1]])
+        await deleteTechnology(deleteId)
+        setDeleteId('')
+        setDeleteAvatar('')
+        handleClose()
+        toast.success("Deleted Successfully!")
+        setCreate(false); setEdit(false); setView(false)
+        setAvatarImageFileInfo(null);
+        setUploadingAvatarImage(false);
+        fetchTechnologies()
+    }
+
+    const handleOnClickDeleteCancel = () => {
+        setDeleteId('')
+        setDeleteAvatar('')
+        handleClose()
+    }
 
     useEffect(() => {
         fetchTechnologies()
     }, [])
 
     const fetchTechnologies = async () => {
-        // fetchProjectsByUser(session).then((response) => {
-            fetchAllTechnologies().then((response) => {
+        fetchAllTechnologies().then((response) => {
             const { data, error } = response
             if (data) {
                 let projects = data
-                setProjectsData(projects)
+                setTechnologysData(projects)
             }
             if (error) toast.error(error.message)
             setLoading(false)
@@ -66,95 +91,79 @@ export default function AdminTechnologyFeature() {
     }
 
     const saveTechnology = async () => {
-        console.log(name,  id)
-            if (!loading) {
-                if (!technologyData?.id) {
-                    const { data, error } = await createTechnologyByUser({
-                        name, start_date, end_date, type, contribution, description, url_one, url_two //skills, strong_focus, platform_avatar_url
-                    })
-                    if (!error) {
-                        toast.success("Created Successfully!")
-                        await fetchTechnologies()
-                        setCreate(false); setEdit(false); setView(false)
+        console.log(name, id)
+        if (!loading) {
+            if (!technologyData?.id) {
+                const { data, error } = await createTechnologyByUser({
+                    name
+                })
+                if (!error) {
+                    toast.success("Created Successfully!")
+                    await fetchTechnologies()
+                    setCreate(false); setEdit(false); setView(false)
 
-                        setAvatarImageFileInfo(null);
-                        setUploadingAvatarImage(false);
-                    }
-                    else toast.error(error.message)
-                } else {
-                    const { data, error } = await updateTechnology({
-                        name, start_date, end_date, type, contribution, description, url_one, url_two  //skills, strong_focus, platform_avatar_url
-                    }, technologyData?.id, session)
-                    if (!error) {
-                        toast.success("Updated Successfully!")
-                        await fetchTechnologies()
-                        setCreate(false); setEdit(false); setView(false)
-
-                        setAvatarImageFileInfo(null);
-                        setUploadingAvatarImage(false);
-                    }
-                    else toast.error(error.message)
+                    setAvatarImageFileInfo(null);
+                    setUploadingAvatarImage(false);
                 }
+                else toast.error(error.message)
+            } else {
+                const { data, error } = await updateTechnology({
+                    name
+                }, technologyData?.id, session)
+                if (!error) {
+                    toast.success("Updated Successfully!")
+                    await fetchTechnologies()
+                    setCreate(false); setEdit(false); setView(false)
+
+                    setAvatarImageFileInfo(null);
+                    setUploadingAvatarImage(false);
+                }
+                else toast.error(error.message)
             }
+        }
     }
 
-    const setProject = (project: any) => {
-            setTechnologyData(project)
+    const setTechnology = (project: any) => {
+        setTechnologyData(project)
+        setName(project?.name)
+        setAvatarUrl(project?.avatar_url)
 
-            setName(project?.name)
-            setType(project?.type)
-            setContribution(project?.contribution)
-            setDescription(project?.description)
-            setStartDate(project?.start_date)
-            setEndDate(project?.end_date)
-            setAvatarUrl(project?.avatar_url)
-            setUrlOne(project?.url_one)
-            setUrlTwo(project?.url_two)
     }
 
-    const emptyExperience = () => {
-            setTechnologyData(null)
-
-            setName('')
-            setType('')
-            setContribution('')
-            setDescription('')
-            setStartDate(null)
-            setEndDate(null)
-            setAvatarUrl('')
-            setUrlOne('')
-            setUrlTwo('')
+    const emptyTechnology = () => {
+        setTechnologyData(null)
+        setName('')
+        setAvatarUrl('')
     }
-
-    // console.log(technologyData, start_date, end_date)
-
 
     return (
         <>
             <Grid fluid>
                 <Row className="show-grid">
-                    {
-                        projectsData.length ? projectsData?.map(project => {
-                            return (
-                                <Col xs={24} sm={12} lg={8} xl={6} className="col-container">
-                                    <ProjectCard onClick={() => {
+                    <div className="card-container">
+                        {
+                            projectsData.length ? projectsData?.map(project => {
+                                return (
+                                    <TechnologyCard onClick={() => {
                                         setCreate(false)
                                         setEdit(false)
                                         setView(true)
-                                        setProject(project)
-                                    }} data={project} />
-                                </Col>
-                            )
-                        }) :
-                            'No Project added!'
-                    }
+                                        setTechnology(project)
+                                    }} data={project}
+                                        handleOnClickDelete={handleOnClickDelete}
+                                    />
+                                )
+                            }) :
+                                'No Project added!'
+                        }
+                    </div>
                 </Row>
                 <Row className="show-grid">
                     <Col xs={24} sm={12} smPush={0} md={6} mdPush={0} className="col-header">
-                        <IconButton appearance="primary" active icon={<PlusIcon />} onClick={() => { setCreate(true); setView(false); setEdit(false); emptyExperience() }} block>Create</IconButton>
+                        <IconButton appearance="primary" active icon={<PlusIcon />} onClick={() => { setCreate(true); setView(false); setEdit(false); emptyTechnology() }} block>Create</IconButton>
                     </Col>
                     <Col xs={24} sm={12} smPush={0} md={6} mdPush={12} className="col-header">
-                        {view && <IconButton appearance="primary" active icon={<EditIcon />} onClick={() => { setCreate(false); setView(false); setEdit(true); technologyData && setProject(technologyData) }} block>Edit</IconButton>}
+                        {view && <IconButton appearance="primary" active icon={<EditIcon />} onClick={() => { setCreate(false); setView(false); setEdit(true); technologyData && setTechnology(technologyData) }} block>Edit</IconButton>}
                         {!view && <IconButton appearance="primary" active icon={<VisibleIcon />} onClick={() => { setCreate(false); setView(true); setEdit(false) }} block>View</IconButton>}
                     </Col>
                 </Row>
@@ -166,11 +175,14 @@ export default function AdminTechnologyFeature() {
                                 <Col xs={24} sm={12} md={12} lg={12} xl={12} className="col-container">
                                     <Form.Group controlId="profile-picture">
                                         <Form.ControlLabel>Profile Picture</Form.ControlLabel>
-
                                         <Uploader
                                             fileListVisible={false}
                                             listType="picture"
                                             action="api/file-upload"
+                                            data={{
+                                                access_token: session?.access_token,
+                                                refresh_token: session?.refresh_token
+                                            }}
                                             onUpload={file => {
                                                 setUploadingAvatarImage(true);
                                                 previewFile(file.blobFile, value => {
@@ -202,7 +214,7 @@ export default function AdminTechnologyFeature() {
                                                 } else {
                                                     const { data, error } = await updateTechnology({
                                                         avatar_url: response.fullPath
-                                                    }, id, session)
+                                                    }, technologyData?.id, session)
                                                     if (!error) {
                                                         toast.success("Profile picture updated successfully!")
                                                         const tokens = technologyData?.avatar_url.split('/')
@@ -335,6 +347,23 @@ export default function AdminTechnologyFeature() {
                     </Col>
                 </Row>
             </Grid>
+
+            <Modal role="alertdialog" open={open} onClose={handleOnClickDeleteCancel} size="xs">
+                <Modal.Body>
+                    <div style={{ display: "flex", flexDirection: "row" }}>
+                        <CiTrash style={{ color: 'red', fontSize: 24 }} />
+                        Are you sure to delete this technology?
+                    </div>
+                </Modal.Body>
+                <Modal.Footer>
+                    <Button onClick={async () => await handleOnClickDeleteYes()} appearance="primary" color="red">
+                        Yes
+                    </Button>
+                    <Button onClick={handleOnClickDeleteCancel} appearance="subtle">
+                        Cancel
+                    </Button>
+                </Modal.Footer>
+            </Modal>
         </>
     );
 }
