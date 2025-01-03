@@ -1,7 +1,7 @@
 'use client'
 import { ToastContainer } from 'react-toastify';
-import { PrimeReactProvider, PrimeReactContext } from 'primereact/api';
-import { useEffect, useState } from 'react';
+import { PrimeReactProvider } from 'primereact/api';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { changeDocumentHeight, changeDocumentWidth, changeTheme } from '@/feature/app/redux/slice';
 import { RootState } from '@/utils/store';

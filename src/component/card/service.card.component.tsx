@@ -1,14 +1,14 @@
 'use client'
 
-import React, { useEffect, useState } from "react";
-import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Panel, Placeholder, PanelProps, DatePicker, Text, InputNumber } from 'rsuite';
-import EditIcon from '@rsuite/icons/Edit';
-import VisibleIcon from '@rsuite/icons/Visible';
-import PlusIcon from '@rsuite/icons/Plus';
-import MemberIcon from '@rsuite/icons/Member';
-import CalendarIcon from '@rsuite/icons/Calendar';
-import PageEndIcon from '@rsuite/icons/PageEnd';
-import PageTopIcon from '@rsuite/icons/PageTop';
+import React from "react";
+import {  Row, Col, Panel } from 'rsuite';
+// import EditIcon from '@rsuite/icons/Edit';
+// import VisibleIcon from '@rsuite/icons/Visible';
+// import PlusIcon from '@rsuite/icons/Plus';
+// import MemberIcon from '@rsuite/icons/Member';
+// import CalendarIcon from '@rsuite/icons/Calendar';
+// import PageEndIcon from '@rsuite/icons/PageEnd';
+// import PageTopIcon from '@rsuite/icons/PageTop';
 import { FaStar } from "react-icons/fa";
 import { SiLevelsdotfyi } from "react-icons/si";
 import { FaRegObjectGroup } from "react-icons/fa";

@@ -4,14 +4,14 @@ import { Container, Header, Content, Footer } from 'rsuite';
 import './style.scss'
 import DefaultAppHeaderNavigationComponent from '@/component/header/default.app-header-navigation.component';
 import DefaultContentHomeFeature from '@/feature/home/default.home.feature';
-import DefaultServiceFeature from '@/feature/service/default.service.feature';
-import DefaultAboutFeature from '@/feature/about/default.about.feature';
+// import DefaultServiceFeature from '@/feature/service/default.service.feature';
+// import DefaultAboutFeature from '@/feature/about/default.about.feature';
 import { useEffect, useState } from 'react';
 import DefaultProjectFeature from '@/feature/project/default.project.feature';
-import DefaultContentFeature from '@/feature/content/default.content.feature';
+// import DefaultContentFeature from '@/feature/content/default.content.feature';
 import DefaultContactFeature from '@/feature/contact/default.contact.feature';
 import DefaultAppFooterComponent from '@/component/footer/default.app-footer-navigation.component';
-import { fetchContactByUser, fetchContacts } from "@/utils/supabase-apis";
+import { fetchContacts } from "@/utils/supabase-apis";
 import { toast } from 'react-toastify';
 import DefaultTechnologyFeature from '@/feature/technology/default.technology.feature';
 

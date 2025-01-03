@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from "react";
-import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Panel, Placeholder, PanelProps, DatePicker, Text, InputNumber, Input, Modal } from 'rsuite';
+import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Modal } from 'rsuite';
 import EditIcon from '@rsuite/icons/Edit';
 import VisibleIcon from '@rsuite/icons/Visible';
 import PlusIcon from '@rsuite/icons/Plus';
@@ -10,9 +10,9 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/utils/store";
 import { toast } from "react-toastify";
 import AvatarIcon from '@rsuite/icons/legacy/Avatar';
-import { storage_base_path, supabase } from "@/utils/config";
-import ProjectCard from "@/component/card/project.card.component";
-import ContentCard from "@/component/card/content.card.component";
+import { storage_base_path } from "@/utils/config";
+// import ProjectCard from "@/component/card/project.card.component";
+// import ContentCard from "@/component/card/content.card.component";
 import TechnologyCard from "@/component/card/technology.card.component";
 import { CiTrash } from "react-icons/ci";
 

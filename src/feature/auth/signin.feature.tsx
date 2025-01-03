@@ -1,15 +1,15 @@
 'use client'
 
 import React, { useState } from "react"
-import { Container, Header, Content, Footer, Form, Button, Navbar, Panel, Input, Stack, VStack, Divider, InputGroup } from 'rsuite';
-import { FaEdit, FaGithub, FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
+import { Container, Header, Content,  Form, Button, Navbar, Panel, Input, Stack, VStack, Divider, InputGroup } from 'rsuite';
+import { FaEdit,  FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 import { toast } from "react-toastify";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { changeAuthorized, updateSession } from "./redux/slice";
 import { useRouter } from "next/navigation";
 import { signInWithEmail } from "@/utils/supabase-apis";
-import { Session } from "@supabase/supabase-js";
-import { RootState } from "@/utils/store";
+// import { Session } from "@supabase/supabase-js";
+// import { RootState } from "@/utils/store";
 
 
 // const Password = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {

@@ -2,9 +2,9 @@
 
 import React from "react";
 
-interface HighlightTextComponentProps {
-    content: string
-}
+// interface HighlightTextComponentProps {
+//     content: string
+// }
 
 const HighlightComponent = ({ text }: { text: string }) => {
     return <span className="text-highlight-full">{text}</span>;

@@ -1,4 +1,4 @@
-import { SignUpView } from "@/view/auth";
+// import { SignUpView } from "@/view/auth";
 
 export default function SignUpPage() {
   return (

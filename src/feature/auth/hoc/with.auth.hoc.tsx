@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { redirect } from 'next/navigation'
+// import { redirect } from 'next/navigation'
 import { supabase } from '@/utils/config';
 import { useRouter } from 'next/navigation'
 

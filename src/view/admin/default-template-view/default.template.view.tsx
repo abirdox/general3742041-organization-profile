@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react';
-import { Container, Header, Content, Footer } from 'rsuite';
+import { Container, Header, Content } from 'rsuite';
 import AdminDashboardFeature from '@/feature/dashboard/admin.dashboard.feature';
 import AdminTechnologyFeature from '@/feature/technology/admin.technology.feature';
 import AdminProjectFeature from '@/feature/project/admin.project.feature';

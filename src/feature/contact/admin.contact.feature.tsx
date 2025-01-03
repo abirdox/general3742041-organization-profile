@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster } from 'rsuite';
 
-import { createContactByUser, fetchContactByUser, fetchContacts, fetchUserDetails, removeFiles, updateContactByUser } from "@/utils/supabase-apis";
+import { createContactByUser, fetchContacts, removeFiles, updateContactByUser } from "@/utils/supabase-apis";
 import { useSelector } from "react-redux";
 import { RootState } from "@/utils/store";
 import { toast } from "react-toastify";

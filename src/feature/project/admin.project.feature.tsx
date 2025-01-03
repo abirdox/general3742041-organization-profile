@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from "react";
-import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Panel, Placeholder, PanelProps, DatePicker, Text, InputNumber, Input, Modal } from 'rsuite';
+import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Input, Modal } from 'rsuite';
 import EditIcon from '@rsuite/icons/Edit';
 import VisibleIcon from '@rsuite/icons/Visible';
 import PlusIcon from '@rsuite/icons/Plus';

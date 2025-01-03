@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import ParticlesBackground from "@/component/background/particles.background";
 import { storage_base_path } from "@/utils/config";
 import { Button, Col, Grid, Row } from "rsuite";
-import { useDispatch, useSelector } from "react-redux";
-import { changeDocumentHeight, changeDocumentWidth } from "../app/redux/slice";
+import { useSelector } from "react-redux";
+// import { changeDocumentHeight, changeDocumentWidth } from "../app/redux/slice";
 import { RootState } from "@/utils/store";
 
 export default function DefaultContentHomeFeature(props: any) {

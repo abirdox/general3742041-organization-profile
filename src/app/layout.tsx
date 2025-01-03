@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.scss";
 import 'rsuite/dist/rsuite-no-reset.min.css';
-import { CustomProvider } from 'rsuite';
+// import { CustomProvider } from 'rsuite';
 import { StoreProvider } from "./storeProvider";
 import { DefaultWrapper } from "./defaultWrapper";
 

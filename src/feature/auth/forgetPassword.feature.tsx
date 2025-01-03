@@ -2,8 +2,8 @@
 
 import React from "react"
 
-import { Container, Header, Content, Footer, Form, Button, Navbar, Panel, Input, Stack, VStack, Divider, InputGroup } from 'rsuite';
-import { FaGithub, FaHourglassEnd, FaHourglassHalf, FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
+import { Container, Header, Content,  Form, Button, Navbar, Panel, Input, Stack, VStack, Divider, InputGroup } from 'rsuite';
+import { FaHourglassHalf } from 'react-icons/fa';
 import { FiLogIn } from "react-icons/fi"
 import { BsFillSendFill } from "react-icons/bs"
 import { supabase } from "@/utils/config";

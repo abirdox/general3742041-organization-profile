@@ -1,10 +1,10 @@
-import ExperienceCard from "@/component/card/experience.card.component";
+// import ExperienceCard from "@/component/card/experience.card.component";
 import ContentCard from "@/component/card/content.card.component";
 // import { RootState } from "@/utils/store";
 // import { fetchAllContents, fetchExperiencesByUser } from "@/utils/supabase-apis";
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { toast } from "react-toastify";
+// import { useSelector } from "react-redux";
+// import { toast } from "react-toastify";
 import { Col, Grid, Row } from "rsuite";
 
 export default function DefaultContentFeature() {

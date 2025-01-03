@@ -4,7 +4,7 @@ import ServiceCard from "@/component/card/service.card.component";
 // import ServiceCard from "@/components/card/service.card.component";
 // import { fetchAllServices } from "@/utils/supabase-apis";
 import { useEffect, useState } from "react";
-import { toast } from "react-toastify";
+// import { toast } from "react-toastify";
 import { Panel, Placeholder, Col, Grid, Row, PanelProps } from "rsuite";
 
 const Card = (props: PanelProps) => (

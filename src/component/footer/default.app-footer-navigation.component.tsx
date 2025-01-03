@@ -1,15 +1,15 @@
 'use client'
 
-import { Grid, Row, Col, FlexboxGrid, Divider, Dropdown, ButtonToolbar, Popover, IconButton, Whisper } from 'rsuite';
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagramSquare, FaYoutube, FaMedium } from "react-icons/fa";
-import { IoMdColorPalette } from "react-icons/io";
+import { Grid, Row, Col, FlexboxGrid, Dropdown,  Popover, IconButton } from 'rsuite';
+import { FaFacebook, FaYoutube } from "react-icons/fa";
+// import { IoMdColorPalette } from "react-icons/io";
 import { MdModeNight } from "react-icons/md";
 import { useDispatch, useSelector, } from 'react-redux';
 import { changeColorScheme, changeLanguage, changeTheme, languageArray } from '@/feature/app/redux/slice';
 import { colorSchemaArray } from '@/feature/app/redux/slice';
 import { RootState } from '@/utils/store';
 import { convertToTitleCase } from '@/utils/common';
-import { GrLanguage } from "react-icons/gr";
+// import { GrLanguage } from "react-icons/gr";
 
 const renderMenu = ({ onClose, left, top, className }: any, ref: any) => {
     const handleSelect = (eventKey: any) => {

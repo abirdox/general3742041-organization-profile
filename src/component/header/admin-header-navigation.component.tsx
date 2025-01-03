@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react';
-import { Grid, Row, Col, Navbar, Nav, Dropdown, ButtonToolbar } from 'rsuite';
-import HomeIcon from '@rsuite/icons/legacy/Home';
-import CogIcon from '@rsuite/icons/legacy/Cog';
+import { Grid, Row, Col, Navbar, Nav } from 'rsuite';
+// import HomeIcon from '@rsuite/icons/legacy/Home';
+// import CogIcon from '@rsuite/icons/legacy/Cog';
 import { changeAuthorized, updateSession } from '@/feature/auth/redux/slice';
 import { useDispatch } from 'react-redux';
 import { supabase } from '@/utils/config';
